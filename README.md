@@ -1,28 +1,40 @@
 # Excalidraw Sketch
 
-和 AI 一起设计界面或讨论实现逻辑时，可以用可编辑的 `.excalidraw` 文件作为底稿。描述需求可以画界面原型，指定一段现有代码可以梳理执行流程。你也可以回传改过的图稿，逐条讨论分支和状态变化。
+English · [Simplified Chinese](README.zh-CN.md)
 
-![发布计划示例，包含版本选择、发布流程与上线检查](examples/release-plan.png)
+Sketch a UI from a description or trace a code path as a flowchart. Each drawing is an editable Excalidraw scene. Move a node, change a label, or send the scene back to discuss a branch or revise the design.
 
-[打开可编辑的示例源文件](examples/release-plan.excalidraw) · [打开 Excalidraw 编辑器](https://excalidraw.com/)
+## UI prototype
 
-## 在 Codex 中使用
+The spring release is selected in the sidebar. Its detail pane shows the current stage and the launch checklist.
 
-在此仓库中工作时，Codex 可以从 `.agents/skills/` 发现本技能。要在其他项目中使用，把完整的 [excalidraw-sketch 技能目录](.agents/skills/excalidraw-sketch/) 复制到目标项目的 `.agents/skills/`，或复制到个人的 `~/.agents/skills/` 后开启新会话。Windows 上的个人目录为 `%USERPROFILE%\.agents\skills\`。
+![Release planner with v2.4 selected, verification in progress, and three launch checks](examples/release-plan.en.png)
 
-| 你可以这样说 | 会得到什么 |
+[Editable UI prototype](examples/release-plan.en.excalidraw)
+
+## Flowchart
+
+A failed smoke test sends the build back for a fix and another run. A passing build moves on to the rollback plan check and release.
+
+![Release checks with pass and fail branches and a loop back to smoke testing](examples/release-checks.en.png)
+
+[Editable flowchart](examples/release-checks.en.excalidraw)
+
+## Use in Codex
+
+Codex discovers the skill in this repository. To use it elsewhere, copy the entire [skill directory](.agents/skills/excalidraw-sketch/) into the project's `.agents/skills/` or your personal `~/.agents/skills/` (`%USERPROFILE%\.agents\skills\` on Windows), then start a new session. The default instructions are in English. To use the Chinese edition, ask for `SKILL.zh-CN.md` when invoking the skill.
+
+| Try asking | Result |
 | --- | --- |
-| “帮我使用 excalidraw-sketch skills 安装下环境。” | 检查并安装缺少的 CLI、浏览器或 MCP 连接，然后做一次实际的绘图和本地渲染检查。 |
-| “做一个发布管理页，能选择版本、查看发布流程。用 $excalidraw-sketch 做界面的文件给我。” | 聊天中的 MCP 原型、可编辑的 `.excalidraw` 文件，以及从该文件导出的 PNG。 |
-| “用 $excalidraw-sketch 把当前打包逻辑整理成流程图，生成文件给我。” | 从相关代码梳理请求、任务执行和状态变化，交付可编辑的流程图。 |
-| “我觉得流程应该是图里这样，你分析一下。”（附源文件或截图） | 解释图中的执行路径，结合现有实现或讨论指出分歧和待确认的问题。 |
-| “这里应该由轮询服务回写完成状态，你再调整一下。” | 在上一版图稿上调整对应路径，返回修订版源文件。 |
-| “这是我修改后的方案，按照这个方案开始实施。”（附最新源文件） | 在指定的应用项目里，按回传稿的布局、文案和状态实现界面。若目标项目未知，会先核对项目位置。 |
-| “我把版本列表移到了右边，请再给选中版本加个归档按钮。”（附最新源文件） | 在你的排版上修改，交付修订版源文件和预览。 |
-| “对比两版原型，说说改了什么。”或“把这版导出成 SVG。” | 按需得到审阅结果或指定格式的图片。 |
+| “Use $excalidraw-sketch to install the drawing tools.” | The skill checks for missing dependencies, installs them, then tests MCP display and local rendering. |
+| “Sketch a release planner with a version selector and a checklist.” | An in-chat MCP preview, an editable scene, and a PNG rendered from that scene. |
+| “Trace the current build logic and give me a flowchart.” | An editable diagram of the request, execution path, and state changes in the code. |
+| “Here is my proposed flow. Does it match the code?” | An explanation of the attached scene or screenshot, including discrepancies and open questions. |
+| “The worker writes the final status. Fix that path.” | A revised scene with the affected branches and bindings updated. |
+| “I moved the version list. Add an Archive button to the selected version.” | A revised source and preview based on your latest layout. |
+| “Implement the UI from my revised scene.” | Changes to the target application using the attached design and the project's existing components. |
+| “Compare these two versions” or “Export this as SVG.” | A review of the visible changes or an image in the requested format. |
 
-## 手绘与可编辑性
+## Edit and render
 
-中文和英文使用 Excalidraw 的原生手写字体，形状和箭头保留轻微的手绘笔触。选择和状态可以用浅色斜线、交叉线及文字区分。示例里的流程节点可以移动，箭头端点会跟随，文本也可以在编辑器里直接修改。
-
-首次使用时可请技能安装环境，也可查看[配置与字体说明](.agents/skills/excalidraw-sketch/references/setup.md)。本地 CLI 渲染无需 Excalidraw+ 账号。打开示例时可将源文件直接拖入官方编辑器，修改后保存为 `.excalidraw` 再发回对话。
+Drag a source file into the editor. Labels stay editable and bound arrows follow their nodes. Save the scene as `.excalidraw` to continue the discussion. The examples use native handwriting fonts and light hatching to mark states. Local CLI rendering requires no Excalidraw+ account. [Open Excalidraw](https://excalidraw.com/) · [Setup and fonts](.agents/skills/excalidraw-sketch/references/setup.md)
