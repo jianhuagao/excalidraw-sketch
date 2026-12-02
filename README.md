@@ -2,7 +2,7 @@
 
 English · [Simplified Chinese](README.zh-CN.md)
 
-Sketch a UI from a description or trace a code path as a flowchart. Each drawing is an editable Excalidraw scene. Move a node, change a label, or send the scene back to discuss a branch or revise the design.
+Sketch a UI from a description or trace a code path as a flowchart. New drawings and revisions are delivered as editable `.excalidraw` files. Ask for a PNG, SVG, or in-chat preview when you want one. Move a node, change a label, or send the scene back to discuss a branch or revise the design.
 
 ## UI prototype
 
@@ -26,12 +26,12 @@ Codex discovers the skill in this repository. To use it elsewhere, copy the enti
 
 | Try asking | Result |
 | --- | --- |
-| “Use $excalidraw-sketch to install the drawing tools.” | The skill checks for missing dependencies, installs them, then tests MCP display and local rendering. |
-| “Sketch a release planner with a version selector and a checklist.” | An in-chat MCP preview, an editable scene, and a PNG rendered from that scene. |
+| “Use $excalidraw-sketch to install the drawing tools.” | Missing components are installed, and CLI, browser, and MCP availability are checked. |
+| “Sketch a release planner with a version selector and a checklist.” | An editable `.excalidraw` file. |
 | “Trace the current build logic and give me a flowchart.” | An editable diagram of the request, execution path, and state changes in the code. |
 | “Here is my proposed flow. Does it match the code?” | An explanation of the attached scene or screenshot, including discrepancies and open questions. |
 | “The worker writes the final status. Fix that path.” | A revised scene with the affected branches and bindings updated. |
-| “I moved the version list. Add an Archive button to the selected version.” | A revised source and preview based on your latest layout. |
+| “I moved the version list. Add an Archive button to the selected version.” | A revised `.excalidraw` file based on your latest layout. |
 | “Implement the UI from my revised scene.” | Changes to the target application using the attached design and the project's existing components. |
 | “Compare these two versions” or “Export this as SVG.” | A review of the visible changes or an image in the requested format. |
 

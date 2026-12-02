@@ -1,6 +1,6 @@
 ---
 name: excalidraw-sketch
-description: Create and revise editable Excalidraw UI prototypes and flowcharts from requirements or code. Use for diagram review, rendering, environment setup, or implementing an approved UI sketch.
+description: Create and revise editable Excalidraw UI prototypes and flowcharts from requirements or code. Use to review a returned Excalidraw scene or screenshot against code or requirements, export a scene, set up Excalidraw tools, or implement an approved UI prototype on explicit request.
 ---
 
 # Excalidraw sketches
@@ -20,9 +20,10 @@ For environment checks or installation, follow the [setup guide](references/setu
 ## Save and preview
 
 1. Set new text to `fontFamily: 5` (Excalifont, with Xiaolai fallback for Chinese) and new outlines and arrows to `roughness: 1`. Use thin dark strokes, with heavier primary borders as needed. Light `hachure` can mark a selection and `cross-hatch` with text can distinguish states.
-2. Save a UTF-8 `.excalidraw` scene with `type: "excalidraw"`, `version: 2`, `elements`, `appState`, and `files`. Use stable IDs and seeds. Pair label `containerId` and arrow `startBinding` / `endBinding` with the targets' `boundElements`. Link the saved source.
-3. For a source-only request, deliver the file. For a preview, read the MCP tool's format instructions before its first use. In the official MCP App, pass visible scene elements to `create_view`. Add `cameraUpdate` if needed. Keep preview commands out of the saved scene and use the drawing tool exposed by the current client.
-4. Render the final file locally and inspect text, shapes, and arrows unless the user skips visual verification. Check Chinese font warnings using the setup guide. Deliver the requested preview. If MCP is unavailable, report what was verified locally.
+2. Save a UTF-8 `.excalidraw` scene with `type: "excalidraw"`, `version: 2`, `elements`, `appState`, and `files`. Use stable IDs and seeds. Pair label `containerId` and arrow `startBinding` / `endBinding` with the targets' `boundElements`.
+3. For new drawings and revisions, reopen the saved file, parse the JSON, and check that element IDs are unique and label and arrow bindings resolve in both directions. By default, return only a link to the editable file and stop here.
+4. Only render locally when the user requests an image export, preview image, or visual check. Render the final saved scene and inspect text, shapes, arrows, and any Chinese font warnings. For an export, link the requested file.
+5. Only open a preview in chat when the user explicitly asks to see the drawing there. Read the current MCP drawing tool's format instructions and display the saved scene's visible elements. The official MCP App uses `create_view` and optionally `cameraUpdate`. Keep preview commands out of the saved scene. If the requested preview is unavailable, say so.
 
 ```sh
 excalidraw render release-plan.excalidraw --out release-plan.png
@@ -30,6 +31,6 @@ excalidraw render release-plan.excalidraw --out release-plan.png
 
 ## Revise, review, export, or implement
 
-- **Revise.** Locate the affected controls, decision, or connection in the latest scene. Update downstream paths and both ends of changed bindings. Preserve other IDs, positions, groups, bindings, layers, files, and styling. For a screenshot, reconstruct the visible content as an editable scene. Save a revision unless the user asks to overwrite. Render it, inspect the change, and identify the revised path or control.
+- **Revise.** Locate the affected controls, decision, or connection in the latest scene. Update downstream paths and both ends of changed bindings. Preserve other IDs, positions, groups, bindings, layers, files, and styling. For a screenshot, reconstruct the visible content as an editable scene. Save a revision unless the user asks to overwrite, then check and deliver it as above.
 - **Review or export.** Compare two scenes by element ID and describe visible layout, content, and interaction changes. With one version, review the current proposal in chat. For export, render the latest file to the requested PNG or SVG.
 - **Implement.** On an explicit implementation request, read the latest prototype and build its layout, states, and interactions in the target application. Reuse its components, styling, and stack, then run the relevant checks. Apply the product's agreed visual style. Ask for the target project or attachment only when needed. If a file arrives without a clear request or context, ask what the user wants done.
