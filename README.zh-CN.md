@@ -2,23 +2,29 @@
 
 [English](README.md) · 简体中文
 
-把界面想法画成原型，把代码执行路径画成流程图。画好的图可以在 Excalidraw 里接着改。
+把界面想法画成原型，把代码执行路径画成流程图。
+
+**[打开 Excalidraw 官网](https://excalidraw.com/)** · [安装技能](#安装技能)
 
 ## 成果展示 · 界面跳转图
 
 这两版原型都用本技能绘制，点击预览可查看大图。
 
-| V1 · 逐段追踪 | V2 · 路径浏览 |
-| --- | --- |
-| [![界面流程 V1，展示去向选择和两段界面跳转路径](examples/interface-flow-v1.png)](examples/interface-flow-v1.png) | [![界面流程 V2，展示界面卡片、选中节点和追踪后的路径](examples/interface-flow-v2.png)](examples/interface-flow-v2.png) |
-| 选择要看的去向，从路径中的界面继续追踪下一段。 | 前后浏览路径，从选中的界面重新开始追踪。 |
-| [打开可编辑的 V1 图稿](examples/interface-flow-v1.excalidraw) | [打开可编辑的 V2 图稿](examples/interface-flow-v2.excalidraw) |
+### V1 · 逐段追踪
+
+选择要看的去向，从路径中的界面继续追踪下一段。
+
+[![界面流程 V1，展示去向选择和两段界面跳转路径](examples/interface-flow-v1.png)](examples/interface-flow-v1.png)
+
+### V2 · 路径浏览
+
+前后浏览路径，从选中的界面重新开始追踪。
+
+[![界面流程 V2，展示界面卡片、选中节点和追踪后的路径](examples/interface-flow-v2.png)](examples/interface-flow-v2.png)
 
 ## 界面原型
 
 ![发布计划示例，包含版本选择、发布流程与上线检查](examples/release-plan.png)
-
-[打开可编辑的界面原型](examples/release-plan.excalidraw)
 
 ## 流程图
 
@@ -26,11 +32,19 @@
 
 ![发布检查流程，包含测试通过、失败和修复后重测的路径](examples/release-checks.zh-CN.png)
 
-[打开可编辑的流程图](examples/release-checks.zh-CN.excalidraw)
+## 安装技能
 
-## 在 Codex 中使用
+### 1. 让 Agent 安装（最简单）
+
+把下面这条带有仓库链接的提示词发给你的 Agent。
+
+> 帮我安装一下这个skill <https://github.com/jianhuagao/excalidraw-sketch>
+
+### 2. 手动安装
 
 在此仓库中工作时，Codex 可以从 `.agents/skills/` 发现本技能。要在其他项目中使用，把完整的 [excalidraw-sketch 技能目录](.agents/skills/excalidraw-sketch/) 复制到目标项目的 `.agents/skills/`，或复制到个人的 `~/.agents/skills/` 后开启新会话。Windows 上的个人目录为 `%USERPROFILE%\.agents\skills\`。
+
+## 在 Codex 中使用
 
 默认加载英文说明。想用中文时，可以说“用 $excalidraw-sketch 的中文版（SKILL.zh-CN.md）画这张图”。
 
@@ -51,4 +65,4 @@
 
 将源文件拖入编辑器即可移动节点和修改文字，绑定的箭头会跟随节点。保存为 `.excalidraw` 后可以发回对话，继续讨论分支和状态变化。示例使用 Excalidraw 的原生手写字体，并用浅色斜线、交叉线和文字区分选择与状态。
 
-首次使用时可请技能安装环境。本地 CLI 渲染无需 Excalidraw+ 账号。[打开 Excalidraw 编辑器](https://excalidraw.com/) · [配置与字体说明](.agents/skills/excalidraw-sketch/references/setup.zh-CN.md)
+首次使用时可请技能安装环境。本地 CLI 渲染无需 Excalidraw+ 账号。[配置与字体说明](.agents/skills/excalidraw-sketch/references/setup.zh-CN.md)
