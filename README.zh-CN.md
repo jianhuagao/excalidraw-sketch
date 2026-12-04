@@ -2,7 +2,17 @@
 
 [English](README.md) · 简体中文
 
-描述需求可以画界面原型，指定一段代码可以梳理执行流程。新画和修改的图稿默认只交付可编辑的 `.excalidraw` 文件。需要 PNG、SVG 或想在对话中看图时，直接说明即可。你也可以回传改过的图稿，逐条讨论分支和状态变化。
+把界面想法画成原型，把代码执行路径画成流程图。画好的图可以在 Excalidraw 里接着改。
+
+## 成果展示 · 界面跳转图
+
+这两版原型都用本技能绘制，点击预览可查看大图。
+
+| V1 · 逐段追踪 | V2 · 路径浏览 |
+| --- | --- |
+| [![界面流程 V1，展示去向选择和两段界面跳转路径](examples/interface-flow-v1.png)](examples/interface-flow-v1.png) | [![界面流程 V2，展示界面卡片、选中节点和追踪后的路径](examples/interface-flow-v2.png)](examples/interface-flow-v2.png) |
+| 选择要看的去向，从路径中的界面继续追踪下一段。 | 前后浏览路径，从选中的界面重新开始追踪。 |
+| [打开可编辑的 V1 图稿](examples/interface-flow-v1.excalidraw) | [打开可编辑的 V2 图稿](examples/interface-flow-v2.excalidraw) |
 
 ## 界面原型
 
@@ -35,8 +45,10 @@
 | “我把版本列表移到了右边，请再给选中版本加个归档按钮。”（附最新源文件） | 在你的排版上修改，交付修订版 `.excalidraw` 文件。 |
 | “对比两版原型，说说改了什么。”或“把这版导出成 SVG。” | 按需得到审阅结果或指定格式的图片。 |
 
-## 手绘与可编辑性
+## 编辑与导出
 
-中文和英文使用 Excalidraw 的原生手写字体，形状和箭头保留轻微的手绘笔触。选择和状态可以用浅色斜线、交叉线及文字区分。示例里的流程节点可以移动，箭头端点会跟随，文本也可以在编辑器里直接修改。
+新画和修改的图稿默认交付可编辑的 `.excalidraw` 文件。需要 PNG、SVG 或想在对话中看图时，直接说明即可。
 
-首次使用时可请技能安装环境。本地 CLI 渲染无需 Excalidraw+ 账号。将示例源文件拖入官方编辑器，修改后保存为 `.excalidraw` 即可发回对话。[打开 Excalidraw 编辑器](https://excalidraw.com/) · [配置与字体说明](.agents/skills/excalidraw-sketch/references/setup.zh-CN.md)
+将源文件拖入编辑器即可移动节点和修改文字，绑定的箭头会跟随节点。保存为 `.excalidraw` 后可以发回对话，继续讨论分支和状态变化。示例使用 Excalidraw 的原生手写字体，并用浅色斜线、交叉线和文字区分选择与状态。
+
+首次使用时可请技能安装环境。本地 CLI 渲染无需 Excalidraw+ 账号。[打开 Excalidraw 编辑器](https://excalidraw.com/) · [配置与字体说明](.agents/skills/excalidraw-sketch/references/setup.zh-CN.md)
